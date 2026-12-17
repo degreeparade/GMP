@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Revza live Indian IPO GMP tracker with grey market premium estimates.">
+  <meta name="description" content="Live Mainboard &amp; SME IPO Calendar with public issue dates, price bands, and issue status.">
   <link rel="canonical" href="https://revza.in/">
-  <title>Revza | Live GMP Tracker</title>
+  <title>Indian IPO Tracker</title>
   <!-- PASTE GOOGLE ADSENSE SCRIPT HERE -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +92,7 @@
     .meta { margin: 0 0 10px; color: var(--muted); font-size: .75rem; }
     .list { display: grid; gap: 10px; }
     .ipo-card {
-      display: grid; grid-template-columns: minmax(240px, 1.7fr) repeat(3, minmax(120px, 1fr));
+      display: grid; grid-template-columns: minmax(210px, 1.5fr) repeat(4, minmax(100px, 1fr));
       gap: 20px; align-items: center; padding: 18px 20px; border: 1px solid var(--border);
       border-radius: 14px; background: rgba(14, 20, 34, .86);
       cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
@@ -100,14 +100,9 @@
     .ipo-card:hover { transform: translateY(-4px) scale(1.005); border-color: rgba(56, 189, 248, .32); box-shadow: 0 16px 35px rgba(0,0,0,.24); }
     .identity { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
     .identity .dot { flex: 0 0 auto; margin-top: 7px; }
-    .identity h2 { overflow: hidden; margin: 0 0 6px; font-size: .98rem; text-overflow: ellipsis; white-space: nowrap; }
-    .status { display: inline-block; padding: 2px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: .64rem; font-weight: 700; }
-    .status.open { color: var(--green); } .status.upcoming { color: var(--amber); } .status.closed { color: var(--red); }
-    .rating { margin-top: 7px; color: var(--amber); font-size: .78rem; }
-    .rating span { margin-left: 5px; color: var(--muted); font-size: .69rem; }
+    .identity h2 { overflow: hidden; margin: 0; font-size: .98rem; text-overflow: ellipsis; white-space: nowrap; }
     .data-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; }
-    .data-value { color: var(--text); font: 600 .88rem var(--mono); white-space: nowrap; }
-    .gmp-positive { color: var(--green); } .gmp-negative { color: var(--red); }
+    .data-value { color: var(--text); font: 600 .82rem var(--mono); }
     footer { margin-top: 64px; padding: 38px 0 28px; border-top: 1px solid #162033; color: var(--muted); font-size: .74rem; line-height: 1.7; background: #06080e; }
     .footer-grid { display: grid; grid-template-columns: minmax(250px, 1.5fr) repeat(2, 1fr); gap: 34px; }
     .footer-brand h2 { margin: 0 0 10px; color: var(--text); font-size: 1.05rem; }
@@ -134,39 +129,28 @@
     .modal-close { border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 1.4rem; line-height: 1; }
     .modal-close:hover { color: var(--cyan); }
     .modal-note { color: var(--muted); font-size: .76rem; }
-    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .calc-grid label { color: var(--muted); font-size: .72rem; }
-    .calc-grid input { width: 100%; margin-top: 5px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface); font: .85rem var(--mono); }
-    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
-    .calc-result { padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.035); }
-    .calc-result small { display: block; color: var(--muted); font-size: .67rem; }
-    .calc-result strong { display: block; margin-top: 4px; color: var(--green); font: 600 .9rem var(--mono); }
     .warning-box { padding: 14px; border-left: 3px solid var(--amber); color: #d7dfeb; background: rgba(245,158,11,.08); }
     .detail-modal { width: min(760px, 100%); }
     .detail-kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; color: var(--muted); font-size: .72rem; }
     .category-badge { padding: 3px 8px; border: 1px solid rgba(56,189,248,.35); border-radius: 999px; color: var(--cyan); }
     .detail-title { margin: 0; font-size: 1.45rem; }
-    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
     .detail-cell { padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.035); }
     .detail-cell small { display: block; color: var(--muted); font-size: .67rem; }
     .detail-cell strong { display: block; margin-top: 5px; font: 600 .88rem var(--mono); }
-    .detail-summary { margin: 20px 0; padding: 15px; border-left: 3px solid var(--cyan); color: #c9d5e5; background: rgba(56,189,248,.06); font-size: .8rem; }
-    .detail-actions { padding-top: 18px; border-top: 1px solid var(--border); }
-    .closed-alert { margin-bottom: 12px; padding: 13px; border: 1px solid rgba(244,63,94,.35); border-radius: 9px; color: #fecdd3; background: rgba(244,63,94,.09); font-size: .78rem; }
     @media (max-width: 800px) {
-      .ipo-card { grid-template-columns: 1.6fr 1fr 1fr; gap: 14px; }
-      .ipo-card .listing { grid-column: 3; }
+      .ipo-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .identity { grid-column: 1 / -1; }
     }
     @media (max-width: 580px) {
       .shell { width: min(100% - 22px, 1120px); } header { padding-top: 30px; }
       .controls { display: grid; } .tabs { justify-content: center; } .search { width: 100%; }
       .ipo-card { grid-template-columns: 1fr 1fr; padding: 16px; }
-      .identity { grid-column: 1 / -1; } .ipo-card .listing { grid-column: auto; }
+      .identity { grid-column: 1 / -1; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 20px; }
       .footer-brand { grid-column: 1 / -1; }
       .footer-bottom { display: block; }
       .copyright { margin-bottom: 14px; white-space: normal; }
-      .calc-grid, .calc-results { grid-template-columns: 1fr; }
       .modal { padding: 18px; }
       .ad-slot { min-height: 90px; }
     }
@@ -175,9 +159,9 @@
 <body>
   <main class="shell">
     <header>
-      <div class="brand-pill"><span class="pulse"></span> Live market intelligence</div>
-      <h1>Revza</h1>
-      <p class="subtitle">Track Indian IPOs, grey market premiums, and indicative listing prices in one clear view.</p>
+      <div class="brand-pill"><span class="pulse"></span> Live Mainboard &amp; SME IPO Calendar</div>
+      <h1>Indian IPO Tracker</h1>
+      <p class="subtitle">Track public issue categories, price bands, bidding dates, and current status in one clear view.</p>
     </header>
 
     <aside class="ad-slot" aria-label="Advertisement">Advertisement</aside>
@@ -209,26 +193,23 @@
     <footer>
       <div class="footer-grid">
         <section class="footer-brand">
-          <h2>Next-Gen IPO Intelligence</h2>
-          <p>Tracking live Grey Market Premiums, estimated listing returns, and real-time retail demand metrics across Indian Primary Markets.</p>
+          <h2>Indian IPO Tracker</h2>
+          <p>Live Mainboard &amp; SME IPO Calendar with public issue schedules and official issue details.</p>
           <div class="trust-badges">
             <span class="trust-badge">⚡ Live Sync</span>
             <span class="trust-badge">🔒 Unbiased Data</span>
-            <span class="trust-badge">🇮🇳 NSE &amp; BSE Tracking</span>
+            <span class="trust-badge">🇮🇳 NSE Issue Data</span>
           </div>
         </section>
         <nav class="footer-column" aria-label="Markets">
           <h3>📊 Markets</h3>
           <a href="#ipoList" onclick="setCategory('mainboard', event)">Mainboard IPOs</a>
           <a href="#ipoList" onclick="setCategory('sme', event)">SME IPOs</a>
-          <a href="#ipoList" onclick="focusSearch(event)">Live GMP Tracker</a>
+          <a href="#ipoList" onclick="focusSearch(event)">Search IPOs</a>
           <a href="#ipoList" onclick="filterActiveListings(event)">Listing Calendar</a>
-          <a href="#ipoList" onclick="filterActiveListings(event)">Subscription Ratios</a>
         </nav>
         <nav class="footer-column" aria-label="Tools">
           <h3>💡 Tools</h3>
-          <a href="#returns" onclick="openCalculator(event)">Estimated Return Calc</a>
-          <a href="#lots" onclick="openCalculator(event)">Lot Size Guide</a>
           <a href="#sebi" onclick="openModal('sebiModal', event)">SEBI Disclosures</a>
         </nav>
       </div>
@@ -241,7 +222,7 @@
       </nav>
       <div class="footer-bottom">
         <p class="copyright">© 2026 Revza. All rights reserved.</p>
-        <p class="risk-statement"><strong>Disclaimer:</strong> Market estimates, Grey Market Premiums (GMP), and sentiment ratings are purely informal dealer-quoted metrics intended solely for educational tracking. We do not provide financial advice, stock calls, or investment recommendations. We are not SEBI-registered advisors. Always read the official Draft Red Herring Prospectus (DRHP) before making investment decisions.</p>
+        <p class="risk-statement"><strong>Educational notice:</strong> This calendar is for general information only and is not investment advice. Verify schedules and issue details against official exchange data and the issuer's DRHP/RHP filings before making decisions.</p>
       </div>
     </footer>
   </main>
@@ -250,23 +231,11 @@
       <div id="ipoDetailContent"></div>
     </section>
   </div>
-  <div class="modal-backdrop" id="calculatorModal" role="dialog" aria-modal="true" aria-labelledby="calculatorTitle">
-    <section class="modal">
-      <div class="modal-head"><h2 id="calculatorTitle">IPO Listing Gain Calculator</h2><button class="modal-close" onclick="closeModal('calculatorModal')" aria-label="Close">&times;</button></div>
-      <p class="modal-note">Estimate the potential listing gain using the issue price, GMP, and lot size.</p>
-      <div class="calc-grid">
-        <label>Issue Price (₹)<input id="calcPrice" type="number" min="0" step="0.01" value="100" oninput="calculateGain()"></label>
-        <label>Current GMP (₹)<input id="calcGmp" type="number" step="0.01" value="0" oninput="calculateGain()"></label>
-        <label>Lot Size (shares)<input id="calcLot" type="number" min="1" step="1" value="50" oninput="calculateGain()"></label>
-      </div>
-      <div class="calc-results"><div class="calc-result"><small>Total investment required</small><strong id="calcInvestment">₹5,000</strong></div><div class="calc-result"><small>Expected listing profit</small><strong id="calcProfit">₹0</strong></div><div class="calc-result"><small>Expected listing percentage</small><strong id="calcPercent">0.00%</strong></div></div>
-    </section>
-  </div>
   <div class="modal-backdrop" id="sebiModal" role="dialog" aria-modal="true" aria-labelledby="sebiTitle">
     <section class="modal">
       <div class="modal-head"><h2 id="sebiTitle">SEBI Disclosure</h2><button class="modal-close" onclick="closeModal('sebiModal')" aria-label="Close">&times;</button></div>
-      <div class="warning-box">Revza is not a SEBI-registered investment adviser, research analyst, or broker. This website does not provide financial advice, stock calls, or investment recommendations.</div>
-      <p class="modal-note">GMP, sentiment ratings, and estimated listing values are informal dealer-quoted market indicators for educational tracking only. Always read the official DRHP/RHP and consult a qualified adviser before investing.</p>
+      <div class="warning-box">Revza does not provide financial services, financial advice, stock calls, or investment recommendations.</div>
+      <p class="modal-note">This site provides public IPO schedules and official issue details for education only. Confirm current information using official exchange data and the issuer's DRHP/RHP filings.</p>
       <p><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener">Visit the official SEBI website ↗</a></p>
     </section>
   </div>
@@ -334,40 +303,13 @@
       const color = status === "closed" ? "red" : (ipo.statusColor || (status === "open" ? "green" : "yellow"));
       const category = ipo.category === "sme" ? "SME" : "Mainboard";
       const name = ipo.name || "Unnamed IPO";
-      const price = ipo.priceBand || "—";
-      const gmp = ipo.gmp || "Awaiting GMP";
-      const listing = ipo.estListing || price;
-      const gain = ipo.gmpPercent === "N/A" || ipo.gmpPercent === null || ipo.gmpPercent === undefined ? "N/A" : `${ipo.gmpPercent}%`;
-      const action = status === "open"
-        ? `<p class="modal-note">Review the official issue documents for application instructions.</p>`
-        : status === "closed"
-          ? `<span class="status closed">Bidding Closed</span>`
-          : `<p class="modal-note">Applications will be available when the bidding window opens.</p>`;
-      const summary = `About ${name}: This ${category} issue has a price band of ${price}. At the current Grey Market Premium of ${gmp}, market participants estimate an opening near ${listing}, reflecting ${ipo.sentiment || "Awaiting GMP"} retail demand.`;
+      const price = ipo.priceBand || "TBA";
+      const dates = ipo.dates || "TBA";
+      const issueStatus = ipo.statusLabel || "Upcoming";
       document.getElementById("ipoDetailContent").innerHTML = `
         <div class="modal-head"><div><div class="detail-kicker"><i class="dot dot-${color}"></i><span class="category-badge">${category}</span><span>${escapeHtml(ipo.statusLabel || "Upcoming")}</span></div><h2 class="detail-title" id="ipoDetailTitle">${escapeHtml(name)}</h2></div><button class="modal-close" onclick="closeModal('ipoDetailModal')" aria-label="Close">&times;</button></div>
-        <div class="detail-grid"><div class="detail-cell"><small>Issue price band</small><strong>${escapeHtml(price)}</strong></div><div class="detail-cell"><small>Current GMP</small><strong>${escapeHtml(gmp)}</strong></div><div class="detail-cell"><small>Estimated listing</small><strong>${escapeHtml(listing)}</strong></div><div class="detail-cell"><small>Expected listing gain</small><strong>${gain}</strong></div><div class="detail-cell"><small>Open bidding date</small><strong>${escapeHtml((ipo.dates || "TBA").split(" to ")[0])}</strong></div><div class="detail-cell"><small>Close bidding date</small><strong>${escapeHtml((ipo.dates || "TBA").split(" to ").slice(-1)[0])}</strong></div></div>
-        <p class="detail-summary">${escapeHtml(summary)} Bidding window: ${escapeHtml(ipo.dates || "TBA")}.</p>
-        <div class="detail-actions">${action}</div>`;
+        <div class="detail-grid"><div class="detail-cell"><small>Category</small><strong>${category}</strong></div><div class="detail-cell"><small>Price Band</small><strong>${escapeHtml(price)}</strong></div><div class="detail-cell"><small>Bidding Dates</small><strong>${escapeHtml(dates)}</strong></div><div class="detail-cell"><small>Issue Status</small><strong>${escapeHtml(issueStatus)}</strong></div></div>`;
       openModal("ipoDetailModal");
-    }
-
-    function openCalculator(event) {
-      openModal("calculatorModal", event);
-      calculateGain();
-    }
-
-    function calculateGain() {
-      const price = Math.max(0, Number(document.getElementById("calcPrice").value) || 0);
-      const gmp = Number(document.getElementById("calcGmp").value) || 0;
-      const lot = Math.max(0, Number(document.getElementById("calcLot").value) || 0);
-      const investment = price * lot;
-      const profit = gmp * lot;
-      const percent = price ? (gmp / price) * 100 : 0;
-      const money = (value) => `₹${value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
-      document.getElementById("calcInvestment").textContent = money(investment);
-      document.getElementById("calcProfit").textContent = money(profit);
-      document.getElementById("calcPercent").textContent = `${percent.toFixed(2)}%`;
     }
 
     function render() {
@@ -382,13 +324,13 @@
       container.innerHTML = filtered.map((ipo) => {
         const status = ipo.status || "upcoming";
         const statusColor = status === "closed" ? "red" : (ipo.statusColor || (status === "open" ? "green" : "yellow"));
-        const gmpValue = Number(ipo.gmpVal);
-        const gmpClass = Number.isFinite(gmpValue) && gmpValue < 0 ? "gmp-negative" : "gmp-positive";
+        const category = ipo.category === "sme" ? "SME" : "Mainboard";
         return `<article class="ipo-card" tabindex="0" role="button" aria-label="View details for ${escapeHtml(ipo.name || "IPO")}" onclick='openIpoDetail(${JSON.stringify(ipo).replace(/'/g, "&#39;")}, event)' onkeydown='openIpoDetail(${JSON.stringify(ipo).replace(/'/g, "&#39;")}, event)'>
-          <div class="identity"><i class="dot dot-${statusColor}"></i><div><h2>${escapeHtml(ipo.name || "Unnamed IPO")}</h2><span class="status ${escapeHtml(status)}">${escapeHtml(ipo.statusLabel || "Upcoming")} · ${escapeHtml(ipo.dates || "TBA")}</span><div class="rating">${escapeHtml(ipo.ratingStars || "☆☆☆☆☆")}<span>${escapeHtml(ipo.sentiment || "Awaiting GMP")}</span></div></div></div>
-          <div><span class="data-label">Issue price</span><span class="data-value">${escapeHtml(ipo.priceBand || "—")}</span></div>
-          <div><span class="data-label">Live GMP</span><span class="data-value ${gmpClass}">${escapeHtml(ipo.gmp || "Awaiting GMP")}</span></div>
-          <div class="listing"><span class="data-label">Est. listing</span><span class="data-value">${escapeHtml(ipo.estListing || ipo.priceBand || "—")}</span></div>
+          <div class="identity"><i class="dot dot-${statusColor}"></i><div><h2>${escapeHtml(ipo.name || "Unnamed IPO")}</h2></div></div>
+          <div><span class="data-label">Category</span><span class="data-value">${category}</span></div>
+          <div><span class="data-label">Price Band</span><span class="data-value">${escapeHtml(ipo.priceBand || "TBA")}</span></div>
+          <div><span class="data-label">Bidding Dates</span><span class="data-value">${escapeHtml(ipo.dates || "TBA")}</span></div>
+          <div><span class="data-label">Issue Status</span><span class="data-value">${escapeHtml(ipo.statusLabel || "Upcoming")}</span></div>
         </article>`;
       }).join("");
     }

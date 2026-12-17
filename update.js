@@ -1,191 +1,116 @@
 const axios = require('axios');
-const cheerio = require('cheerio');
 const fs = require('fs');
 const path = require('path');
 
-const SOURCE_URL = 'https://www.investorgain.com/report/live-ipo-gmp/331/ipo/';
-const LIVE_TABLE_URL = 'https://www.investorgain.com/report/ipo-gmp-live/331/';
-
-function getSentimentRating(gmpPercent) {
-  if (!Number.isFinite(gmpPercent)) {
-    return { stars: '☆☆☆☆☆', score: 'N/A', sentiment: 'Awaiting GMP' };
-  }
-  if (gmpPercent >= 50) return { stars: '★★★★★', score: '5.0', sentiment: 'Very Strong' };
-  if (gmpPercent >= 25) return { stars: '★★★★☆', score: '4.0', sentiment: 'Healthy' };
-  if (gmpPercent >= 10) return { stars: '★★★☆☆', score: '3.0', sentiment: 'Moderate' };
-  if (gmpPercent >= 0) return { stars: '★★☆☆☆', score: '2.0', sentiment: 'Subdued' };
-  return { stars: '★☆☆☆☆', score: '1.0', sentiment: 'Discount Expected' };
-}
+const SOURCE_URL = 'https://www.nse.in/api/ipo-current-issue';
 
 function clean(value) {
   return String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function numbers(value) {
-  return clean(value).match(/\d+(\.\d+)?/g) || [];
-}
-
-function highestNumber(...values) {
-  const parsed = values
-    .flatMap(numbers)
-    .map(Number)
-    .filter(Number.isFinite);
-  return parsed.length ? Math.max(...parsed) : 0;
-}
-
-function cleanName(value) {
-  return clean(value)
-    .replace(/L@[\d.]+(?:\s*\([^)]*\))?/gi, '')
-    .replace(/\b(?:IPOO|SMEO|IPOU|SMEU|IPOC|SMEC|BSE|NSE|IPO)\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function parseGmp(value) {
+function parseIssueDate(value) {
   const text = clean(value);
-  const match = text.match(/₹?\s*([-+]?\d+(\.\d+)?)/);
-  if (!match || /--/.test(text)) return { value: 0, reported: false };
-  return { value: Number(match[1]), reported: true };
+  const namedMonth = text.match(/^(\d{1,2})[-/\s]([A-Za-z]{3,9})[-/\s](\d{4})/);
+  if (namedMonth) {
+    const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const month = months.indexOf(namedMonth[2].slice(0, 3).toLowerCase());
+    if (month < 0) return null;
+    return new Date(Date.UTC(Number(namedMonth[3]), month, Number(namedMonth[1])));
+  }
+
+  const numericDate = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (numericDate) {
+    return new Date(Date.UTC(Number(numericDate[1]), Number(numericDate[2]) - 1, Number(numericDate[3])));
+  }
+
+  return null;
 }
 
-function parsePercent(value) {
-  const match = clean(value).match(/\(([-+]?\d+(\.\d+)?)%\)/);
-  return match ? Number(match[1]) : null;
+function formatIssueDate(date) {
+  if (!date) return null;
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(date);
 }
 
-function parseDate(value, referenceDate = new Date()) {
-  const matches = clean(value).match(/\b\d{1,2}[-/\s][A-Za-z]{3,9}\b/g) || [];
-  const match = matches[0]?.match(/(\d{1,2})[-/\s]([A-Za-z]{3,9})/);
-  if (!match) return null;
-  const month = new Date(`${match[2]} 1, ${referenceDate.getFullYear()}`).getMonth();
-  if (!Number.isInteger(month)) return null;
-  const date = new Date(referenceDate.getFullYear(), month, Number(match[1]));
-  date.setHours(0, 0, 0, 0);
-  return Number.isNaN(date.getTime()) ? null : date;
+function priceBandFor(value) {
+  const values = clean(value).match(/\d[\d,]*(?:\.\d+)?/g) || [];
+  const prices = values
+    .map((price) => Number(price.replace(/,/g, '')))
+    .filter(Number.isFinite);
+  return prices.length
+    ? [...new Set(prices)].map((price) => `₹${price}`).join(' – ')
+    : 'TBA';
 }
 
-function dateBounds(value, referenceDate) {
-  const matches = clean(value).match(/\b\d{1,2}[-/\s][A-Za-z]{3,9}\b/g) || [];
-  return {
-    start: parseDate(matches[0] || '', referenceDate),
-    end: parseDate(matches[matches.length - 1] || '', referenceDate)
-  };
-}
+function statusFor(startDate, endDate, sourceStatus) {
+  const indiaDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+  const today = new Date(`${indiaDate}T00:00:00.000Z`);
 
-function statusFor(rawName, rowText, openText, closeText) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const openBounds = dateBounds(openText, today);
-  const closeBounds = dateBounds(closeText, today);
-  const openDate = openBounds.start;
-  const closeDate = closeBounds.end || openBounds.end || openDate;
-  if (closeDate) closeDate.setHours(23, 59, 59, 999);
-  const text = `${rawName} ${rowText}`;
-
-  if (openDate && closeDate) {
-    if (today < openDate) return { value: 'upcoming', label: 'Upcoming', color: 'yellow' };
-    if (today <= closeDate && today >= openDate) return { value: 'open', label: 'Open Now', color: 'green' };
-    return { value: 'closed', label: 'Closed', color: 'red' };
-  }
-  if (openDate && today < openDate) {
-    return { value: 'upcoming', label: 'Upcoming', color: 'yellow' };
-  }
-  if (openDate && openDate < today) {
-    return { value: 'closed', label: 'Closed', color: 'red' };
-  }
-  if (/(?:IPOC|SMEC|L@|Listed|Allotted|\bclosed\b)/i.test(text)) {
-    return { value: 'closed', label: 'Closed', color: 'red' };
-  }
-  if (/(?:IPOO|SMEO|\bopen\b)/i.test(text)) {
+  if (startDate && today < startDate) return { value: 'upcoming', label: 'Upcoming', color: 'yellow' };
+  if (endDate && today > endDate) return { value: 'closed', label: 'Closed', color: 'red' };
+  if (startDate || /active/i.test(clean(sourceStatus))) {
     return { value: 'open', label: 'Open Now', color: 'green' };
+  }
+  if (/closed|listed/i.test(clean(sourceStatus))) {
+    return { value: 'closed', label: 'Closed', color: 'red' };
   }
   return { value: 'upcoming', label: 'Upcoming', color: 'yellow' };
 }
 
-function parseRows(html) {
-  const $ = cheerio.load(html);
-  const ipos = [];
+function parseIssues(records) {
+  return records
+    .filter((record) => ['sme', 'equity'].includes(clean(record.segment).toLowerCase()))
+    .map((record) => {
+      const name = clean(record.companyName);
+      const startDate = parseIssueDate(record.issueStartDate || record.orderStartDate);
+      const endDate = parseIssueDate(record.issueEndDate || record.orderEndDate);
+      const status = statusFor(startDate, endDate, record.status);
+      const dates = [formatIssueDate(startDate), formatIssueDate(endDate)].filter(Boolean).join(' to ') || 'TBA';
 
-  $('table tr').each((_, row) => {
-    const cells = $(row).find('td');
-    if (cells.length < 3) return;
-
-    const rawName = clean(cells.eq(0).text());
-    if (!rawName || /^name$/i.test(rawName)) return;
-
-    const rowText = clean($(row).text());
-    const name = cleanName(cells.eq(0).find('a').attr('title') || rawName);
-    if (!name) return;
-
-    const gmpText = clean(cells.eq(1).text());
-    const gmp = parseGmp(gmpText);
-    const priceText = clean(cells.eq(4).text() || cells.eq(2).text());
-    const price = highestNumber(priceText);
-    const percentFromSource = parsePercent(gmpText);
-    const gmpPercent = gmp.reported && percentFromSource !== null
-      ? percentFromSource
-      : gmp.reported && price > 0
-        ? Number(((gmp.value / price) * 100).toFixed(2))
-        : null;
-    const rating = getSentimentRating(gmpPercent);
-    const openText = clean(cells.eq(7).text() || cells.eq(6).text()).split(/GMP:/i)[0].trim();
-    const closeText = clean(cells.eq(8).text()).split(/GMP:/i)[0].trim();
-    const dates = [openText, closeText].filter(Boolean).join(' to ') || 'TBA';
-    const status = statusFor(rawName, rowText, openText, closeText);
-    const priceBand = price > 0 ? `₹${price}` : 'TBA';
-    const gmpLabel = gmp.reported
-      ? `${gmp.value >= 0 ? '+' : ''}₹${gmp.value} (${gmpPercent === null ? 'N/A' : `${gmpPercent}%`})`
-      : 'Awaiting GMP';
-    const estListing = price > 0 ? `₹${Math.round(price + gmp.value)}` : 'TBA';
-
-    ipos.push({
-      id: `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${ipos.length + 1}`,
-      name,
-      category: /SME/i.test(rawName) ? 'sme' : 'mainboard',
-      status: status.value,
-      statusLabel: status.label,
-      statusColor: status.color,
-      priceBand,
-      gmp: gmpLabel,
-      gmpVal: gmp.value,
-      gmpPercent: gmpPercent === null ? 'N/A' : gmpPercent,
-      estListing,
-      dates,
-      ratingStars: rating.stars,
-      ratingScore: rating.score,
-      sentiment: rating.sentiment
-    });
-  });
-
-  return ipos;
+      return {
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        name,
+        category: clean(record.segment).toLowerCase() === 'sme' ? 'sme' : 'mainboard',
+        status: status.value,
+        statusLabel: status.label,
+        statusColor: status.color,
+        priceBand: priceBandFor(record.issuePrice),
+        dates
+      };
+    })
+    .filter((issue) => issue.name);
 }
 
-async function fetchPage(url = SOURCE_URL) {
-  const response = await axios.get(url, {
+async function fetchIssues() {
+  const response = await axios.get(SOURCE_URL, {
     headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      Pragma: 'no-cache'
+      'User-Agent': 'Mozilla/5.0',
+      Referer: 'https://www.nse.in/market-data/all-upcoming-issues-ipo',
+      Accept: 'application/json, text/plain, */*'
     },
-    timeout: 30000,
-    maxRedirects: 0,
-    validateStatus: (status) => status >= 200 && status < 400
+    timeout: 30000
   });
-  if (response.status >= 300 && response.headers.location) {
-    return fetchPage(new URL(response.headers.location, url).toString());
-  }
+  if (!Array.isArray(response.data)) throw new Error('The official issue feed returned an unexpected response.');
   return response.data;
 }
 
 async function scrapeIPOData() {
   try {
-    console.log('Fetching live IPO GMP data...');
-    let ipos = parseRows(await fetchPage());
-    if (!ipos.length) ipos = parseRows(await fetchPage(LIVE_TABLE_URL));
-    if (!ipos.length) throw new Error('No IPO table rows found.');
+    console.log('Fetching public IPO issue data...');
+    const ipos = parseIssues(await fetchIssues());
+    if (!ipos.length) throw new Error('No public issue records found.');
 
     const statusWeight = { open: 1, upcoming: 2, closed: 3 };
-    ipos.sort((a, b) => statusWeight[a.status] - statusWeight[b.status]);
+    ipos.sort((a, b) => statusWeight[a.status] - statusWeight[b.status] || a.name.localeCompare(b.name));
 
     const publicDir = path.join(__dirname, 'public');
     if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
