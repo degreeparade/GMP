@@ -1,13 +1,13 @@
 [
   {
-    "id": "alps-digital-devices-limited",
-    "name": "Alps Digital Devices Limited",
-    "category": "sme",
+    "id": "anjali-labtech-limited",
+    "name": "Anjali Labtech Limited",
+    "category": "mainboard",
     "status": "open",
     "statusLabel": "Open Now",
     "statusColor": "green",
-    "priceBand": "₹112 – ₹118",
-    "dates": "15 Dec 2026 to 17 Dec 2026"
+    "priceBand": "₹512 – ₹539",
+    "dates": "18 Dec 2026 to 22 Dec 2026"
   },
   {
     "id": "appl-containers-limited",
@@ -28,16 +28,6 @@
     "statusColor": "green",
     "priceBand": "₹404 – ₹425",
     "dates": "17 Dec 2026 to 21 Dec 2026"
-  },
-  {
-    "id": "dasra-healthcare-limited",
-    "name": "Dasra Healthcare Limited",
-    "category": "sme",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹184 – ₹194",
-    "dates": "15 Dec 2026 to 17 Dec 2026"
   },
   {
     "id": "harit-industries-limited",
