@@ -50,26 +50,6 @@
     "dates": "17 Dec 2026 to 21 Dec 2026"
   },
   {
-    "id": "sillverton-industries-limited",
-    "name": "Sillverton Industries Limited",
-    "category": "mainboard",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹68 – ₹72",
-    "dates": "16 Dec 2026 to 18 Dec 2026"
-  },
-  {
-    "id": "svatantra-microfin-limited",
-    "name": "Svatantra Microfin Limited",
-    "category": "mainboard",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹104 – ₹110",
-    "dates": "16 Dec 2026 to 18 Dec 2026"
-  },
-  {
     "id": "ujin-pharma-limited",
     "name": "Ujin Pharma Limited",
     "category": "mainboard",
