@@ -10,26 +10,6 @@
     "dates": "18 Dec 2026 to 22 Dec 2026"
   },
   {
-    "id": "appl-containers-limited",
-    "name": "APPL Containers Limited",
-    "category": "mainboard",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹774 – ₹819",
-    "dates": "17 Dec 2026 to 21 Dec 2026"
-  },
-  {
-    "id": "carlsberg-india-limited",
-    "name": "Carlsberg India Limited",
-    "category": "mainboard",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹404 – ₹425",
-    "dates": "17 Dec 2026 to 21 Dec 2026"
-  },
-  {
     "id": "eco-fuel-systems-india-limited",
     "name": "Eco Fuel Systems (India) Limited",
     "category": "sme",
@@ -40,33 +20,33 @@
     "dates": "21 Dec 2026 to 23 Dec 2026"
   },
   {
-    "id": "harit-industries-limited",
-    "name": "Harit Industries Limited",
-    "category": "sme",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹114 – ₹120",
-    "dates": "17 Dec 2026 to 21 Dec 2026"
-  },
-  {
-    "id": "hotel-polo-towers-limited",
-    "name": "Hotel Polo Towers Limited",
+    "id": "krishna-buildspace-limited",
+    "name": "Krishna Buildspace Limited",
     "category": "mainboard",
     "status": "open",
     "statusLabel": "Open Now",
     "statusColor": "green",
-    "priceBand": "₹255 – ₹268",
-    "dates": "17 Dec 2026 to 21 Dec 2026"
+    "priceBand": "₹129 – ₹136",
+    "dates": "22 Dec 2026 to 24 Dec 2026"
   },
   {
-    "id": "ujin-pharma-limited",
-    "name": "Ujin Pharma Limited",
+    "id": "sagar-defence-engineering-limited",
+    "name": "Sagar Defence Engineering Limited",
     "category": "mainboard",
     "status": "open",
     "statusLabel": "Open Now",
     "statusColor": "green",
-    "priceBand": "₹145 – ₹153",
-    "dates": "17 Dec 2026 to 21 Dec 2026"
+    "priceBand": "₹93 – ₹98",
+    "dates": "22 Dec 2026 to 24 Dec 2026"
+  },
+  {
+    "id": "supreet-chemicals-limited",
+    "name": "Supreet Chemicals Limited",
+    "category": "mainboard",
+    "status": "open",
+    "statusLabel": "Open Now",
+    "statusColor": "green",
+    "priceBand": "₹134 – ₹142",
+    "dates": "22 Dec 2026 to 24 Dec 2026"
   }
 ]
