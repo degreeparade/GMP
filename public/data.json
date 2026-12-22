@@ -1,15 +1,5 @@
 [
   {
-    "id": "anjali-labtech-limited",
-    "name": "Anjali Labtech Limited",
-    "category": "mainboard",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹512 – ₹539",
-    "dates": "18 Dec 2026 to 22 Dec 2026"
-  },
-  {
     "id": "eco-fuel-systems-india-limited",
     "name": "Eco Fuel Systems (India) Limited",
     "category": "sme",
