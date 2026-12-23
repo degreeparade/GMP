@@ -1,15 +1,5 @@
 [
   {
-    "id": "eco-fuel-systems-india-limited",
-    "name": "Eco Fuel Systems (India) Limited",
-    "category": "sme",
-    "status": "open",
-    "statusLabel": "Open Now",
-    "statusColor": "green",
-    "priceBand": "₹102 – ₹108",
-    "dates": "21 Dec 2026 to 23 Dec 2026"
-  },
-  {
     "id": "krishna-buildspace-limited",
     "name": "Krishna Buildspace Limited",
     "category": "mainboard",
